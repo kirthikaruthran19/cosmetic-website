@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track order</title>
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!--css file-->
+    <link rel="stylesheet" href="./Assets/Css/style.css">
+    <!--bootstrap icons-->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- Icons -->
+    <script src="https://unpkg.com/feather-icons"></script>
+    <!--Fonts-->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Poppins:wght@400;600;700&display=swap"
+        rel="stylesheet">
+        <style>
+            @keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.animate-gradientMove {
+  animation: gradientMove 6s ease infinite;
+}
+        </style>
+
+</head>
+
+<body>
+    <!--  NAVBAR -->
+    <header class="sticky top-0 z-50 px-4 py-3 bg-transparent ">
+        <div class="max-w-7xl mx-auto
+              bg-white/40 backdrop-blur-xl
+              border border-white/30
+              shadow-lg
+              rounded-2xl
+              px-4 sm:px-6 py-3
+              flex items-center justify-between">
+
+            <!-- LEFT -->
+            <div class="flex items-center gap-2 md:gap-4">
+
+                <!-- Hamburger -->
+                <button id="menuBtn" class="md:hidden text-xl">☰</button>
+
+                <!-- Logo -->
+                <a href="./index.html"><img src="./Assets/Images/ChatGPT_Image_Feb_19__2026__01_33_43_PM-removebg-preview.png" class="h-20 sm:h-20 md:h-24 lg:h-24 xl:h-24 
+            w-auto object-contain" /></a>
+            </div>
+
+            <!--  SEARCH (Better Tablet Behavior) -->
+            <div class="hidden sm:flex items-center 
+                rounded-full px-3 md:px-4 py-2 
+                w-[140px] sm:w-[200px] md:w-[220px] lg:w-[320px]
+                border border-rose-400/40 
+                focus-within:border-pink-500/70 focus-within:ring-2 focus-within:ring-rose-200
+                transition duration-300">
+
+                <i data-feather="search" class="w-4 h-4 text-gray-400 mr-2"></i>
+                <input id="searchInput" type="text" placeholder="Search..."
+                    class="bg-transparent outline-none w-full text-[14px] md:text-[15px]">
+            </div>
+            <div class="relative">
+                <!--  MENU (Tablet spacing reduced) -->
+                <nav class="hidden md:flex items-center gap-4 lg:gap-8 font-poppins text-[15px] lg:text-[20px]">
+                    <a href="./index.html"class="relative text-black hover:text-pink-600 transition duration-300
+          after:content-[''] after:absolute after:left-0 after:bottom-0
+          after:w-0 after:h-[2px] after:bg-pink-600
+          after:transition-all after:duration-300
+          hover:after:w-full">Home</a>
+                    <a href="./shop.html" id="shopBtn" class="relative text-black hover:text-pink-600 transition duration-300
+     after:content-[''] after:absolute after:left-0 after:bottom-0
+     after:w-0 after:h-[2px] after:bg-pink-600
+     after:transition-all after:duration-300
+     hover:after:w-full cursor-pointer">Shop</a>
+                    <!-- DROPDOWN -->
+                    <div id="dropdown" class="hidden absolute top-full mt-4 z-[999]
+            
+            left-0 right-0 mx-auto w-[90vw] max-w-sm   /* mobile */
+            
+            sm:left-1/2 sm:-translate-x-1/2 sm:w-[300px] /* desktop */
+            
+            bg-white rounded-2xl shadow-xl p-5">
+
+                        <h2 class="text-lg font-semibold mb-3">Category</h2>
+
+                        <div class="space-y-2">
+
+                            <a href="./shop.html"><div
+                                class="flex justify-between items-center bg-gray-100 px-4 py-3 rounded-xl hover:bg-gray-200">
+                                Eye Makeup <span>›</span>
+                            </div></a>
+
+                            <a href="./fragrance.html"><div
+                                class="flex justify-between items-center bg-gray-100 px-4 py-3 rounded-xl hover:bg-gray-200">
+                                Fragrance <span>›</span>
+                            </div></a>
+
+                            <a href="./Haircare.html"><div
+                                class="flex justify-between items-center bg-gray-100 px-4 py-3 rounded-xl hover:bg-gray-200">
+                                Hair Care <span>›</span>
+                            </div></a>
+
+                            <a href="./lipsticks.html"><div
+                                class="flex justify-between items-center bg-gray-100 px-4 py-3 rounded-xl hover:bg-gray-200">
+                                Lipsticks <span>›</span>
+                            </div></a>
+
+                            <a href="./nails.html"><div
+                                class="flex justify-between items-center bg-gray-100 px-4 py-3 rounded-xl hover:bg-gray-200">
+                                Nails <span>›</span>
+                            </div></a>
+
+                            <a href="./Haircare.html"><div
+                                class="flex justify-between items-center bg-gray-100 px-4 py-3 rounded-xl hover:bg-gray-200">
+                                Skincare <span>›</span>
+                            </div></a>
+
+                        </div>
+                    </div>
+
+                    <a href="./offers.html" class="relative text-black hover:text-pink-600 transition duration-300
+                               after:content-[''] after:absolute after:left-0 after:bottom-0
+                               after:w-0 after:h-[2px] after:bg-pink-600
+                               after:transition-all after:duration-300
+                               hover:after:w-full">Offers</a>
+                    <a href="./about.html" class="relative text-black hover:text-pink-600 transition duration-300
+                              after:content-[''] after:absolute after:left-0 after:bottom-0
+                              after:w-0 after:h-[2px] after:bg-pink-600
+                               after:transition-all after:duration-300
+                                 hover:after:w-full">About</a>
+                    <a href="./contact.html"class="relative text-black hover:text-pink-600 transition duration-300
+                                  after:content-[''] after:absolute after:left-0 after:bottom-0
+                                  after:w-0 after:h-[2px] after:bg-pink-600
+                                  after:transition-all after:duration-300
+                                  hover:after:w-full">Contact</a>
+                </nav>
+            </div>
+            <!--  ICONS (Smaller on tablet) -->
+            <div class="flex items-center gap-2 md:gap-2 lg:gap-3">
+
+                <a href="./cart.html"><div class="w-[34px] h-[34px] md:w-[36px] md:h-[36px] lg:w-[40px] lg:h-[40px]
+                  flex items-center justify-center border border-black rounded-full 
+                  hover:bg-pink-50 hover:border-pink-500 transition">
+                    <i data-feather="shopping-cart"
+                        class="w-4 h-4 sm:w-5 sm:h-5 md:w-5 md:h-5 lg:w-6 lg:h-6 text-black"></i>
+                </div></a>
+
+                <div class="w-[34px] h-[34px] md:w-[36px] md:h-[36px] lg:w-[40px] lg:h-[40px]
+                  flex items-center justify-center border border-black rounded-full 
+                  hover:bg-pink-50 hover:border-pink-500 transition">
+                    <i data-feather="heart"
+                        class="w-4 h-4 sm:w-5 sm:h-5 md:w-5 md:h-5 lg:w-6 lg:h-6 text-pink-600 "></i>
+                </div>
+
+                <a href="./login.html"><div class="w-[34px] h-[34px] md:w-[36px] md:h-[36px] lg:w-[40px] lg:h-[40px]
+                  flex items-center justify-center border border-black rounded-full 
+                  hover:bg-pink-50 hover:border-pink-500 transition">
+                    <i data-feather="user" class="w-4 h-4 sm:w-5 sm:h-5 md:w-5 md:h-5 lg:w-6 lg:h-6 text-black"></i>
+                </div></a>
+
+            </div>
+
+        </div>
+
+        <!--  MOBILE SIDEBAR -->
+        <div id="overlay" class="fixed inset-0 bg-black/40 hidden z-40"></div>
+
+        <div id="sidebar" class="fixed top-0 left-0 w-[260px] h-full bg-white shadow-xl z-50
+            transform -translate-x-full transition duration-300">
+
+            <div class="flex justify-between items-center p-4 border-b">
+                <h2 class="font-poppins">Menu</h2>
+                <button id="closeBtn">✕</button>
+            </div>
+
+            <nav class="flex flex-col p-6 space-y-6 font-poppins text-base sm:text-lg">
+
+                <a href="./index.html" class="hover:text-pink-600">Home</a>
+
+                <!-- SHOP (Accordion) -->
+                <div>
+                    <a href="./shop.html"><button id="shopToggle" class="flex justify-between items-center w-full hover:text-pink-600">
+                        Shop
+                        <span id="arrow" class="transition-transform duration-300">⌄</span>
+                    </button></a>
+
+                    <!-- CATEGORY LIST -->
+                    <div id="categoryMenu" class="hidden mt-3 space-y-2">
+
+                        <a href="./shop.html"><div class="bg-gray-100 p-3 rounded-lg">Eye Makeup</div></a>
+                        <a href="./fragrance.html"><div class="bg-gray-100 p-3 rounded-lg">Fragrance</div></a>
+                        <a href="./Haircare.html"><div class="bg-gray-100 p-3 rounded-lg">Hair Care</div></a>
+                        <a href="./lipsticks.html"><div class="bg-gray-100 p-3 rounded-lg">Lipsticks</div></a>
+                        <a href="./nails.html"><div class="bg-gray-100 p-3 rounded-lg">Nails</div></a>
+                        <a href="./Haircare.html"></a><div class="bg-gray-100 p-3 rounded-lg">Skincare</div>
+
+                    </div>
+                </div>
+
+                <a href="./offers.html" class="hover:text-pink-600">Offers</a>
+                <a href="./about.html" class="hover:text-pink-600">About</a>
+                <a href="./contact.html"class="hover:text-pink-500">Contact</a>
+            </nav>
+
+        </div>
+    </header>
+
+
+
+
+
+    <section class="w-full  px-4 sm:px-8 lg:px-16 py-10">
+
+        <div class="grid grid-cols-1 xl:grid-cols-3 gap-12">
+
+            <!-- LEFT SIDE -->
+            <div class="xl:col-span-2 space-y-8">
+
+                <!-- TITLE -->
+                <h1 class="text-xl sm:text-2xl lg:text-3xl font-semibold">
+                    Thank you for Your Purchase !
+                </h1>
+
+                <!-- ORDER BOX -->
+                <div class="bg-gradient-to-r from-pink-400 via-rose-400 to-pink-600 
+            bg-[length:200%_200%] animate-gradientMove
+            text-white rounded-2xl p-6 sm:p-8 
+            relative overflow-hidden">
+                    
+                    <p class="text-xl  sm:text-xl font-semibold">1. Order No #09872788</p>
+                    <p class="text-xl sm:text-xl font-semibold mt-2">2. Order No #098727889</p>
+
+                    <p class="text-md mt-3 opacity-80">
+                        Feb 21, 2026 at 12:07 PM
+                    </p>
+
+                    <!-- decorative circle -->
+                    <div class="absolute right-[-40px] bottom-[-40px] w-40 h-40 bg-white/20 rounded-full"></div>
+                </div>
+
+                <!-- BILLING ADDRESS -->
+                <div>
+                    <h2 class="text-lg sm:text-xl font-semibold mb-4">
+                        Billing Address:
+                    </h2>
+
+                    <div class="space-y-2 text-sm sm:text-base text-gray-700">
+                        <p><span class="font-medium">Name</span> : Narmatha</p>
+                        <p><span class="font-medium">Address</span> : 123 Luxury lane, Tenkasi.</p>
+                        <p><span class="font-medium">Phone No</span> : 1234567890</p>
+                    </div>
+                </div>
+
+                <!-- DELIVERY -->
+                <div class="flex items-start gap-4 mt-6">
+
+                    <!-- truck emoji  -->
+                     
+                    <div class="text-3xl animate-swingBounceGlow">🚚</div>                   
+
+                    <div>
+                        <p class="font-medium text-base sm:text-lg">
+                            Estimated Delivery
+                        </p>
+                        <p class="text-gray-600 text-sm sm:text-base">
+                            Thursday, March 03rd
+                        </p>
+                        <p class="text-gray-400 text-xs sm:text-sm">
+                            via premium express courier
+                        </p>
+                    </div>
+                </div>
+
+                <!-- BUTTON -->
+                <a href="./livemap.html"><button class="mt-6 bg-rose-500 hover:bg-rose-500 text-white
+                     px-10 py-2 sm:px-10 sm:py-4 lg:px-16 lg:py-2 
+                     text-sm sm:text-base md:text-lg
+                     rounded-xl shadow-lg transition">
+                    Track Order
+                </button></a>
+
+            </div>
+
+            <!-- RIGHT SIDE -->
+            <div class="xl:sticky xl:top-10">
+
+                <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-2xl border-gray-200 border-pink-200">
+
+                    <h2 class="text-lg sm:text-xl font-semibold mb-6">
+                        Order Summary
+                    </h2>
+
+                    <!-- PRODUCT 1 -->
+                    <div class="flex gap-4 mb-4">
+                        <img src="./Assets/Images/ChatGPT Image Feb 20, 2026, 04_56_34 PM.png" class="w-16 h-16 rounded-md">
+                        <div class="flex-1">
+                            <p class="font-medium text-sm sm:text-base">Cream Luxe Finish - Lipstick</p>
+                            <p class="text-gray-900 text-sm">Shade - Rose Blush</p>
+                            <p class="text-gray-900 text-sm">Qty: 1</p>
+                        </div>
+                        <p class="font-medium text-sm sm:text-base">₹749</p>
+                    </div>
+
+                    <!-- PRODUCT 2 -->
+                    <div class="flex gap-4 mb-4">
+                        <img src="./Assets/Images/file2.png" class="w-16 h-16 rounded-md">
+                        <div class="flex-1">
+                            <p class="font-medium text-sm sm:text-base">Cream Luxe Finish - Lipstick</p>
+                            <p class="text-gray-900 text-sm">Shade - Ruby Desire</p>
+                            <p class="text-gray-900 text-sm">Qty: 1</p>
+                        </div>
+                        <p class="font-medium text-sm sm:text-base">₹749</p>
+                    </div>
+
+                    <hr class="my-4 border-gray-200">
+
+                    <!-- TOTAL -->
+                    <div class="space-y-2 text-sm sm:text-base text-black">
+                        <div class="flex justify-between">
+                            <span>Subtotal</span>
+                            <span>₹1,498</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Estimated Shipping</span>
+                            <span>₹100</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>GST</span>
+                            <span>₹100</span>
+                        </div>
+                    </div>
+
+                    <hr class="my-4 border-gray-200">
+
+                    <div class="flex justify-between font-semibold text-base sm:text-lg">
+                        <span>Total</span>
+                        <span>₹1,698</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+    
+    <!--footer section-->
+    <footer class="relative font-[Poppins] text-white overflow-hidden">
+
+        <!--  Exact Smooth Wave -->
+        <div class="absolute top-0 left-0 w-full overflow-hidden leading-[0]">
+            <svg class="relative block w-full h-[100px]" xmlns="http://w3.org" viewBox="0 0 1200 120"
+                preserveAspectRatio="none">
+                <path
+                    d="M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5,73.84-4.36,147.54,16.88,218.2,35.26,69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113-14.29,1200,52.47V0Z"
+                    class="fill-white"></path>
+            </svg>
+        </div>
+        <!-- Footer Content -->
+        <div class="bg-gradient-to-r from-[#f06292] via-[#ec407a] to-[#e91e63] pt-24 pb-14 px-6 md:px-12">
+            
+
+            <div class="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-12 items-start">
+
+                <!-- Logo Section -->
+                <div>
+                    <div class="bg-white rounded-full 
+            w-24 h-24 
+            sm:w-28 sm:h-28 
+            md:w-32 md:h-32 
+            lg:w-36 lg:h-36
+            flex items-center justify-center 
+            mb-5 md:mb-6 
+            shadow-md overflow-hidden
+            transition-transform duration-300 hover:scale-105">
+
+                        <a href="./index.html"><img src="./Assets/Images/ChatGPT_Image_Feb_19__2026__01_33_43_PM-removebg-preview.png"
+                            alt="Glowify Logo" class="w-44 h-44 sm:w-24 sm:h-24 md:w-36 md:h-36 lg:w-44 lg:h-44
+           object-contain" /></a>
+
+                    </div>
+
+                    <p class="text-md sm:text-md md:text-lg lg:text-xl leading-6 opacity-90">
+                        3rd Floor, Valasaravakam,<br />
+                        Chennai – 600800
+                    </p>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h3 class="font-semibold text-md sm:text-md md:text-lg lg:text-xl mb-5">Quick Links</h3>
+                    <ul class="space-y-3 text-md sm:text-md md:text-lg lg:text-xl">
+                        <li class="hover:opacity-80 transition cursor-pointer">Shop</li>
+                        <li class="hover:opacity-80 transition cursor-pointer">New Arrivals</li>
+                        <li class="hover:opacity-80 transition cursor-pointer">Offers</li>
+                    </ul>
+                </div>
+
+                <!-- Support -->
+                <div>
+                    <h3 class="font-semibold text-md sm:text-md md:text-lg lg:text-xl mb-5">Support</h3>
+                    <ul class="space-y-3 text-md sm:text-md md:text-lg lg:text-xl">
+                        <li class="hover:opacity-80 transition cursor-pointer">About</li>
+                        <li class="hover:opacity-80 transition cursor-pointer">Contact</li>
+                        <li class="hover:opacity-80 transition cursor-pointer">Terms & Conditions</li>
+                        <li class="hover:opacity-80 transition cursor-pointer">Privacy Policy</li>
+                    </ul>
+                </div>
+
+                <!-- Social Media -->
+                <div>
+                    <h3 class="font-semibold text-md sm:text-md md:text-lg lg:text-xl mb-5">Social Media</h3>
+                    <div class="flex items-center gap-5 mt-2">
+
+                        <!-- Facebook -->
+                        <a href="#" class="text-white/90 hover:text-white transition">
+                            <i class="bi bi-facebook text-lg md:text-xl lg:text-2xl"></i>
+                        </a>
+
+                        <!-- Instagram -->
+                        <a href="#" class="text-white/90 hover:text-white transition">
+                            <i class="bi bi-instagram text-lg md:text-xl lg:text-2xl"></i>
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+
+    </footer>
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <script src="./Assets/js/script.js"></script>
+</body>
+
+</html>

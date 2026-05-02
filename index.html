@@ -1,0 +1,1511 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cosmetic Home Page</title>
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!--css file-->
+    <link rel="stylesheet" href="./Assets/Css/style.css">
+    <!--bootstrap icons-->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- Icons -->
+    <script src="https://unpkg.com/feather-icons"></script>
+    <!--Fonts-->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Poppins:wght@400;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-12px);
+            }
+        }
+
+        @keyframes bubble {
+            0% {
+                transform: translateY(0) scale(1);
+                opacity: 0.6;
+            }
+
+            100% {
+                transform: translateY(-40px) scale(1.3);
+                opacity: 0;
+            }
+        }
+
+        @keyframes bounceSlow {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-6px);
+            }
+        }
+
+        .animate-float {
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .animate-bubble {
+            animation: bubble 3s linear infinite;
+        }
+
+        .animate-bounceSlow {
+            animation: bounceSlow 2.5s ease-in-out infinite;
+        }
+
+        .sparkle {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: radial-gradient(circle, #fff 40%, transparent 70%);
+            border-radius: 50%;
+            opacity: 0;
+            animation: sparkleAnim 2.5s infinite ease-in-out;
+        }
+
+        /* Glow effect */
+        .sparkle::after {
+            content: "";
+            position: absolute;
+            inset: -6px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.6), transparent);
+            border-radius: 50%;
+        }
+
+        /* Animation */
+        @keyframes sparkleAnim {
+            0% {
+                transform: scale(0.5) translateY(10px);
+                opacity: 0;
+            }
+
+            50% {
+                transform: scale(1.2) translateY(-10px);
+                opacity: 1;
+            }
+
+            100% {
+                transform: scale(0.5) translateY(-20px);
+                opacity: 0;
+            }
+        }
+
+        /* Delay helpers */
+        .delay-200 {
+            animation-delay: 0.2s;
+        }
+
+        .delay-500 {
+            animation-delay: 0.5s;
+        }
+
+        .delay-700 {
+            animation-delay: 0.7s;
+        }
+
+        .delay-1000 {
+            animation-delay: 1s;
+        }
+
+        .spark {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: radial-gradient(circle, #fff 40%, transparent 70%);
+            border-radius: 50%;
+            opacity: 0;
+            pointer-events: none;
+            animation: sparkleMove linear forwards;
+        }
+
+        /* glow */
+        .spark::after {
+            content: "";
+            position: absolute;
+            inset: -5px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.5), transparent);
+            border-radius: 50%;
+        }
+
+        /* animation */
+        @keyframes sparkleMove {
+            0% {
+                transform: translateY(0) scale(0.5);
+                opacity: 0;
+            }
+
+            30% {
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(-60px) scale(1.3);
+                opacity: 0;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+    <!--  NAVBAR -->
+    <header class="sticky top-0 z-50 px-4 py-3 bg-transparent ">
+        <div class="max-w-7xl mx-auto
+              bg-white/40 backdrop-blur-xl
+              border border-white/30
+              shadow-lg
+              rounded-2xl
+              px-4 sm:px-6 py-3
+              flex items-center justify-between">
+
+            <!-- LEFT -->
+            <div class="flex items-center gap-2 md:gap-4">
+
+                <!-- Hamburger -->
+                <button id="menuBtn" class="md:hidden text-xl">☰</button>
+
+                <!-- Logo -->
+                <a href="./index.html"><img
+                        src="./Assets/Images/ChatGPT_Image_Feb_19__2026__01_33_43_PM-removebg-preview.png" class="h-20 sm:h-20 md:h-24 lg:h-24 xl:h-24 
+            w-auto object-contain" /></a>
+            </div>
+
+            <!--  SEARCH (Better Tablet Behavior) -->
+            <div class="hidden sm:flex items-center 
+                rounded-full px-3 md:px-4 py-2 
+                w-[140px] sm:w-[200px] md:w-[220px] lg:w-[320px]
+                border border-rose-400/40 
+                focus-within:border-pink-500/70 focus-within:ring-2 focus-within:ring-rose-200
+                transition duration-300">
+
+                <i data-feather="search" class="w-4 h-4 text-gray-400 mr-2"></i>
+                <input id="searchInput" type="text" placeholder="Search..."
+                    class="bg-transparent outline-none w-full text-[14px] md:text-[15px]">
+            </div>
+            <div class="relative">
+                <!--  MENU (Tablet spacing reduced) -->
+                <nav class="hidden md:flex items-center gap-4 lg:gap-8 font-poppins text-[15px] lg:text-[20px]">
+                    <a href="./index.html" class="relative text-black hover:text-pink-600 transition duration-300
+          after:content-[''] after:absolute after:left-0 after:bottom-0
+          after:w-0 after:h-[2px] after:bg-pink-600
+          after:transition-all after:duration-300
+          hover:after:w-full">Home</a>
+                    <a href="./shop.html" id="shopBtn" class="relative text-black hover:text-pink-600 transition duration-300
+     after:content-[''] after:absolute after:left-0 after:bottom-0
+     after:w-0 after:h-[2px] after:bg-pink-600
+     after:transition-all after:duration-300
+     hover:after:w-full cursor-pointer">Shop</a>
+                    <!-- DROPDOWN -->
+                    <div id="dropdown" class="hidden absolute top-full mt-4 z-[999]
+            
+            left-0 right-0 mx-auto w-[90vw] max-w-sm   /* mobile */
+            
+            sm:left-1/2 sm:-translate-x-1/2 sm:w-[300px] /* desktop */
+            
+            bg-white rounded-2xl shadow-xl p-5">
+
+                        <h2 class="text-lg font-semibold mb-3">Category</h2>
+
+                        <div class="space-y-2">
+
+                            <a href="./shop.html">
+                                <div
+                                    class="flex justify-between items-center bg-gray-100 px-4 py-3 rounded-xl hover:bg-gray-200">
+                                    Eye Makeup <span>›</span>
+                                </div>
+                            </a>
+
+                            <a href="./fragrance.html">
+                                <div
+                                    class="flex justify-between items-center bg-gray-100 px-4 py-3 rounded-xl hover:bg-gray-200">
+                                    Fragrance <span>›</span>
+                                </div>
+                            </a>
+
+                            <a href="./Haircare.html">
+                                <div
+                                    class="flex justify-between items-center bg-gray-100 px-4 py-3 rounded-xl hover:bg-gray-200">
+                                    Hair Care <span>›</span>
+                                </div>
+                            </a>
+
+                            <a href="./lipsticks.html">
+                                <div
+                                    class="flex justify-between items-center bg-gray-100 px-4 py-3 rounded-xl hover:bg-gray-200">
+                                    Lipsticks <span>›</span>
+                                </div>
+                            </a>
+
+                            <a href="./nails.html">
+                                <div
+                                    class="flex justify-between items-center bg-gray-100 px-4 py-3 rounded-xl hover:bg-gray-200">
+                                    Nails <span>›</span>
+                                </div>
+                            </a>
+
+                            <a href="./Haircare.html">
+                                <div
+                                    class="flex justify-between items-center bg-gray-100 px-4 py-3 rounded-xl hover:bg-gray-200">
+                                    Skincare <span>›</span>
+                                </div>
+                            </a>
+
+                        </div>
+                    </div>
+
+                    <a href="./offers.html" class="relative text-black hover:text-pink-600 transition duration-300
+                               after:content-[''] after:absolute after:left-0 after:bottom-0
+                               after:w-0 after:h-[2px] after:bg-pink-600
+                               after:transition-all after:duration-300
+                               hover:after:w-full">Offers</a>
+                    <a href="./about.html" class="relative text-black hover:text-pink-600 transition duration-300
+                              after:content-[''] after:absolute after:left-0 after:bottom-0
+                              after:w-0 after:h-[2px] after:bg-pink-600
+                               after:transition-all after:duration-300
+                                 hover:after:w-full">About</a>
+                    <a href="./contact.html" class="relative text-black hover:text-pink-600 transition duration-300
+                                  after:content-[''] after:absolute after:left-0 after:bottom-0
+                                  after:w-0 after:h-[2px] after:bg-pink-600
+                                  after:transition-all after:duration-300
+                                  hover:after:w-full">Contact</a>
+                </nav>
+            </div>
+            <!--  ICONS (Smaller on tablet) -->
+            <div class="flex items-center gap-2 md:gap-2 lg:gap-3">
+
+                <a href="./cart.html">
+                    <div class="w-[34px] h-[34px] md:w-[36px] md:h-[36px] lg:w-[40px] lg:h-[40px]
+                  flex items-center justify-center border border-black rounded-full 
+                  hover:bg-pink-50 hover:border-pink-500 transition">
+                        <i data-feather="shopping-cart"
+                            class="w-4 h-4 sm:w-5 sm:h-5 md:w-5 md:h-5 lg:w-6 lg:h-6 text-black"></i>
+                    </div>
+                </a>
+
+                <div class="w-[34px] h-[34px] md:w-[36px] md:h-[36px] lg:w-[40px] lg:h-[40px]
+                  flex items-center justify-center border border-black rounded-full 
+                  hover:bg-pink-50 hover:border-pink-500 transition">
+                    <i data-feather="heart"
+                        class="w-4 h-4 sm:w-5 sm:h-5 md:w-5 md:h-5 lg:w-6 lg:h-6 text-pink-600 "></i>
+                </div>
+
+                <a href="./login.html">
+                    <div class="w-[34px] h-[34px] md:w-[36px] md:h-[36px] lg:w-[40px] lg:h-[40px]
+                  flex items-center justify-center border border-black rounded-full 
+                  hover:bg-pink-50 hover:border-pink-500 transition">
+                        <i data-feather="user" class="w-4 h-4 sm:w-5 sm:h-5 md:w-5 md:h-5 lg:w-6 lg:h-6 text-black"></i>
+                    </div>
+                </a>
+
+            </div>
+
+        </div>
+
+        <!--  MOBILE SIDEBAR -->
+        <div id="overlay" class="fixed inset-0 bg-black/40 hidden z-40"></div>
+
+        <div id="sidebar" class="fixed top-0 left-0 w-[260px] h-full bg-white shadow-xl z-50
+            transform -translate-x-full transition duration-300">
+
+            <div class="flex justify-between items-center p-4 border-b">
+                <h2 class="font-poppins">Menu</h2>
+                <button id="closeBtn">✕</button>
+            </div>
+
+            <nav class="flex flex-col p-6 space-y-6 font-poppins text-base sm:text-lg">
+
+                <a href="./index.html" class="hover:text-pink-600">Home</a>
+
+                <!-- SHOP (Accordion) -->
+                <div>
+                    <a href="./shop.html"><button id="shopToggle"
+                            class="flex justify-between items-center w-full hover:text-pink-600">
+                            Shop
+                            <span id="arrow" class="transition-transform duration-300">⌄</span>
+                        </button></a>
+
+                    <!-- CATEGORY LIST -->
+                    <div id="categoryMenu" class="hidden mt-3 space-y-2">
+
+                        <a href="./shop.html">
+                            <div class="bg-gray-100 p-3 rounded-lg">Eye Makeup</div>
+                        </a>
+                        <a href="./fragrance.html">
+                            <div class="bg-gray-100 p-3 rounded-lg">Fragrance</div>
+                        </a>
+                        <a href="./Haircare.html">
+                            <div class="bg-gray-100 p-3 rounded-lg">Hair Care</div>
+                        </a>
+                        <a href="./lipsticks.html">
+                            <div class="bg-gray-100 p-3 rounded-lg">Lipsticks</div>
+                        </a>
+                        <a href="./nails.html">
+                            <div class="bg-gray-100 p-3 rounded-lg">Nails</div>
+                        </a>
+                        <a href="./Haircare.html"></a>
+                        <div class="bg-gray-100 p-3 rounded-lg">Skincare</div>
+
+                    </div>
+                </div>
+
+                <a href="./offers.html" class="hover:text-pink-600">Offers</a>
+                <a href="./about.html" class="hover:text-pink-600">About</a>
+                <a href="./contact.html" class="hover:text-pink-500">Contact</a>
+            </nav>
+
+        </div>
+    </header>
+
+
+    <!--slide image section-->
+    <section class=" font-inter">
+
+        <section class="max-w-7xl mx-auto mt-6 px-4 font-inter">
+
+            <div class="relative w-full overflow-hidden rounded-2xl">
+
+                <!-- Slides -->
+                <div id="carousel" class="flex transition-transform duration-700 ease-in-out">
+
+                    <!-- Slide 1 -->
+                    <div class="relative w-full flex-shrink-0">
+
+                        <img src="./Assets/Images/ChatGPT Image Feb 21, 2026, 03_04_58 PM.png"
+                            class="w-full h-[220px] sm:h-[350px] md:h-[500px] lg:h-[600px] object-cover object-left">
+
+                        <!-- Flash Tag -->
+                        <div class="absolute top-3 right-3 sm:top-6 sm:right-10 flex flex-col items-center">
+
+                            <div class="w-2 h-2 sm:w-3 sm:h-3 bg-pink-600 rounded-full z-10"></div>
+                            <div class="w-[2px] h-4 sm:h-6 bg-pink-600"></div>
+
+                            <div class="bg-pink-600 text-white 
+                      px-3 sm:px-5 py-2 sm:py-4 
+                      rounded-xl sm:rounded-2xl 
+                      text-center shadow-lg
+                      origin-top animate-swingBounceGlow">
+
+                                <p class="text-[10px] sm:text-xs font-medium">Flash Sale</p>
+                                <p class="text-sm sm:text-xl font-bold">50%</p>
+                                <p class="text-[10px] sm:text-xs">Off</p>
+
+                            </div>
+                        </div>
+
+                        <!-- Button -->
+                        <div class="absolute bottom-3 left-3 sm:bottom-6 sm:left-10 md:bottom-10 md:left-12">
+                            <button class="bg-pink-600 text-white 
+                         px-5 py-2 sm:px-8 sm:py-3 
+                         text-sm sm:text-base md:text-lg
+                         rounded-lg sm:rounded-xl 
+                         shadow-md hover:bg-pink-600 
+                         transition duration-200">
+                                Shop Now
+                            </button>
+                        </div>
+
+                    </div>
+
+                    <!-- Slide 2 -->
+                    <div class="relative w-full flex-shrink-0">
+
+                        <img src="./Assets/Images/ChatGPT Image Feb 21, 2026, 03_10_57 PM.png"
+                            class="w-full h-[220px] sm:h-[350px] md:h-[500px] lg:h-[600px] object-cover">
+
+                        <div class="absolute bottom-3 left-3 sm:bottom-6 sm:left-10">
+                            <button class="bg-pink-600 text-white 
+                         px-8 py-2 sm:px-8 sm:py-3 
+                         text-sm sm:text-base md:text-lg
+                         rounded-lg sm:rounded-xl 
+                         shadow-md hover:bg-pink-600 
+                         transition duration-200">
+                                Shop Now
+                            </button>
+                        </div>
+
+                    </div>
+
+                    <!-- Slide 3 -->
+                    <div class="relative w-full flex-shrink-0">
+
+                        <img src="./Assets/Images/ChatGPT Image Feb 21, 2026, 03_13_44 PM.png"
+                            class="w-full h-[220px] sm:h-[350px] md:h-[500px] lg:h-[600px] object-cover">
+
+                        <div class="absolute bottom-3 right-3 sm:bottom-6 sm:right-10">
+                            <button class="bg-pink-600 text-white 
+                         px-5 py-2 sm:px-8 sm:py-3 
+                         text-sm sm:text-base md:text-lg
+                         rounded-lg sm:rounded-xl 
+                         shadow-md hover:bg-pink-600 
+                         transition duration-200">
+                                Shop Now
+                            </button>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Navigation Buttons -->
+                <button id="prevBtn" class="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 
+             w-8 h-8 sm:w-10 sm:h-10
+             flex items-center justify-center
+             rounded-full border border-black/30 
+             bg-white/60 backdrop-blur-md
+             hover:bg-white transition shadow">
+                    ❮
+                </button>
+
+                <button id="nextBtn" class="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 
+             w-8 h-8 sm:w-10 sm:h-10
+             flex items-center justify-center
+             rounded-full border border-black/30 
+             bg-white/60 backdrop-blur-md
+             hover:bg-white transition shadow">
+                    ❯
+                </button>
+
+            </div>
+
+        </section>
+    </section>
+
+
+
+    <!--luxury section-->
+    <section class="py-16 overflow-hidden">
+  <div class="max-w-7xl mx-auto px-6">
+
+    <!-- Title -->
+    <h2 class="text-center text-2xl md:text-3xl font-semibold text-gray-800 mb-12">
+      Where Luxury Meets Skin Science
+    </h2>
+
+    <!-- GRID -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
+
+      <!-- LEFT: IMAGES -->
+      <div class="flex justify-center md:justify-start">
+        <div id="swapContainer"
+          class="relative w-[280px] sm:w-[320px] md:w-[360px]
+                 h-[200px] sm:h-[240px] md:h-[260px]">
+
+          <!-- Image 1 -->
+          <img id="img1"
+            src="./Assets/Images/elegant-young-woman-radiant-complexion-600nw-2681647915.webp"
+            class="absolute w-[200px] sm:w-[240px] md:w-[280px]
+                   h-[140px] sm:h-[160px] md:h-[190px]
+                   object-cover rounded-2xl
+                   left-0 top-0 z-20
+                   shadow-lg
+                   transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]" />
+
+          <!-- Image 2 -->
+          <img id="img2"
+            src="./Assets/Images/pngtree.jpg"
+            class="absolute w-[200px] sm:w-[240px] md:w-[280px]
+                   h-[140px] sm:h-[160px] md:h-[190px]
+                   object-cover rounded-2xl
+                   left-[40px] top-[30px]
+                   sm:left-[70px] sm:top-[40px]
+                   md:left-[100px] md:top-[60px]
+                   z-10 border-4 border-white
+                   shadow-xl
+                   transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]" />
+
+        </div>
+      </div>
+
+      <!-- RIGHT: TEXT -->
+      <div class="flex justify-center md:justify-start">
+        <p class="text-gray-700 text-base sm:text-lg md:text-xl
+                  leading-relaxed max-w-[500px]
+                  text-center md:text-left">
+
+          At Glowify, we believe oily skin deserves premium care.
+          Our dermatologist-tested formula blends advanced ingredients
+          with elegant skincare innovation — giving you confidence
+          without compromise.
+
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+
+    <!--auto slide-->
+    <section class=" py-16 overflow-hidden">
+
+        <h2 class="text-center text-2xl font-semibold mb-12">
+            Powered by Performance Ingredients
+        </h2>
+
+        <div class="max-w-8xl mx-auto overflow-hidden perspective relative fade-edges">
+
+            <!-- Track -->
+            <div class="flex w-max gap-10 animate-[scroll_25s_linear_infinite] hover:[animation-play-state:paused]">
+
+                <!-- ORIGINAL SET -->
+                <div class="flex gap-10 items-center">
+
+                    <!-- CARD -->
+                    <div class="card card-left w-[420px] shrink-0 relative">
+                        <img src="./Assets/Images/p4.png" class="rounded-xl h-[260px] w-full object-cover">
+                        <div class="absolute bottom-0 w-full glass py-4 text-center rounded-b-xl">
+                            <h3 class="font-semibold text-lg">Niacinamide</h3>
+                            <p class="text-sm">Refines pores and regulates excess oil production.</p>
+                        </div>
+                    </div>
+
+                    <!-- CARD -->
+                    <div class="card card-center w-[420px] shrink-0 relative">
+                        <img src="./Assets/Images/p1.png" class="rounded-xl h-[260px] w-full object-cover">
+                        <div class="absolute bottom-0 w-full glass py-4 text-center rounded-b-xl">
+                            <h3 class="font-semibold text-lg">Tea Tree Extract</h3>
+                            <p class="text-sm">Helps reduce acne and calm irritation.</p>
+                        </div>
+                    </div>
+
+                    <!-- CARD -->
+                    <div class="card card-right w-[420px] shrink-0 relative">
+                        <img src="./Assets/Images/p3.png" class="rounded-xl h-[260px] w-full object-cover">
+                        <div class="absolute bottom-0 w-full glass py-4 text-center rounded-b-xl">
+                            <h3 class="font-semibold text-lg">Charcoal complex</h3>
+                            <p class="text-sm">Deep cleaneses pores and removes impurities</p>
+                        </div>
+                    </div>
+                    <div class="card card-right w-[420px] shrink-0 relative">
+                        <img src="./Assets/Images/p2.png" class="rounded-xl h-[260px] w-full object-cover">
+                        <div class="absolute bottom-0 w-full glass py-4 text-center rounded-b-xl">
+                            <h3 class="font-semibold text-lg">Hyaluronic Acid</h3>
+                            <p class="text-sm">Provides Hydration without heaviness</p>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- DUPLICATE SET -->
+                <div class="flex gap-10 items-center">
+
+                    <div class="card card-left w-[420px] shrink-0 relative">
+                        <img src="./Assets/Images/p4.png" class="rounded-xl h-[260px] w-full object-cover">
+                        <div class="absolute bottom-0 w-full glass py-4 text-center rounded-b-xl">
+                            <h3 class="font-semibold text-lg">Niacinamide</h3>
+                            <p class="text-sm">Refines pores and regulates excess oil production.</p>
+                        </div>
+                    </div>
+
+                    <div class="card card-center w-[420px] shrink-0 relative">
+                        <img src="./Assets/Images/p1.png" class="rounded-xl h-[260px] w-full object-cover">
+                        <div class="absolute bottom-0 w-full glass py-4 text-center rounded-b-xl">
+                            <h3 class="font-semibold text-lg">Tea Tree Extract</h3>
+                            <p class="text-sm">Helps reduce acne and calm irritation.</p>
+                        </div>
+                    </div>
+
+                    <div class="card card-right w-[420px] shrink-0 relative">
+                        <img src="https://images.unsplash.com/photo-1598449426314-8b02525e8733"
+                            class="rounded-xl h-[260px] w-full object-cover">
+                        <div class="absolute bottom-0 w-full glass py-4 text-center rounded-b-xl">
+                            <h3 class="font-semibold text-lg">Charcoal complex</h3>
+                            <p class="text-sm">Deep cleaneses pores and removes impurities</p>
+                        </div>
+                    </div>
+                    <div class="card card-right w-[420px] shrink-0 relative">
+                        <img src="./Assets/Images/p2.png" class="rounded-xl h-[260px] w-full object-cover">
+                        <div class="absolute bottom-0 w-full glass py-4 text-center rounded-b-xl">
+                            <h3 class="font-semibold text-lg">Hyaluronic Acid</h3>
+                            <p class="text-sm">Provides Hydration without heaviness</p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+
+    <!--featured products-->
+
+    <section class=" py-10 sm:py-14 lg:py-16">
+
+        <h2 class="text-center text-xl sm:text-2xl lg:text-3xl font-semibold mb-8 sm:mb-10 lg:mb-12">
+            Featured Products
+        </h2>
+
+        <!-- GRID -->
+        <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8
+            grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3
+            gap-6 md:gap-8 lg:gap-10">
+
+            <!-- card 1 -->
+            <div class="card bg-white rounded-2xl p-4 sm:p-5 lg:p-6 shadow-lg  shadow-pink-500/30  
+                         hover: shadow-md  shadow-pink-300 transition relative">
+
+
+                <img src="./Assets/Images/one.png"
+                    class="mx-auto h-32 sm:h-36 lg:h-40 object-contain mb-3 sm:mb-4 group-hover:translate-y-[-10px] group-hover:scale-105 transition duration-400">
+
+                <h3 class="font-semibold text-sm sm:text-base lg:text-lg">
+                    Glow Matte Lipstick – Rose Bliss
+                </h3>
+
+                <p class="text-gray-500 text-xs sm:text-sm mt-1">
+                    Ultra-smooth matte finish with long wear.
+                </p>
+
+                <p class="text-xs sm:text-sm mt-2">⭐ 4.8 (214)</p>
+                <p class="mt-1 text-sm sm:text-base font-medium">₹799</p>
+
+                <div class="flex items-center justify-between mt-3 sm:mt-4">
+                    <button class="btn bg-rose-500 text-white 
+                     px-4 sm:px-5 lg:px-10  py-1.5 sm:py-2   text-xs sm:text-sm md:text-md lg:text-lg
+                     rounded-xl shadow hover:bg-rose-600 transition">
+                        Add to cart
+                    </button>
+
+                    <button onclick="toggleHeart(this)" class="heart-btn w-10 h-10 flex items-center justify-center 
+         rounded-full border border-black 
+         text-pink-500 text-lg 
+         transition duration-300">
+                        ❤️
+                    </button>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="card bg-white rounded-2xl p-4 sm:p-5 lg:p-6 shadow-lg  shadow-pink-500/30  
+                         hover: shadow-md  shadow-pink-300 transition relative">
+
+                <img src="./Assets/Images/two.png" class="mx-auto h-32 sm:h-36 lg:h-40 object-contain mb-3 sm:mb-4">
+
+                <h3 class="font-semibold text-sm sm:text-base lg:text-lg">
+                    Radiant Glow Serum
+                </h3>
+
+                <p class="text-gray-500 text-xs sm:text-sm mt-1">
+                    Brightens skin and boosts glow.
+                </p>
+
+                <p class="text-xs sm:text-sm mt-2">⭐ 4.7 (168)</p>
+                <p class="mt-1 text-sm sm:text-base font-medium">₹1,299</p>
+
+                <div class="flex items-center justify-between mt-3 sm:mt-4">
+                    <button class="btn bg-rose-500 text-white px-4 
+                        sm:px-5 lg:px-10 py-1.5 sm:py-2 text-xs sm:text-sm md:text-md lg:text-lg
+                        rounded-xl shadow hover:bg-rose-600 transition">
+                        Add to cart
+                    </button>
+
+                    <button onclick="toggleHeart(this)" class="heart-btn w-10 h-10 flex items-center justify-center 
+         rounded-full border border-black 
+         text-pink-500 text-lg 
+         transition duration-300">
+                        ❤️
+                    </button>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="card bg-white rounded-2xl p-4 sm:p-5 lg:p-6 shadow-lg  shadow-pink-500/30  
+                         hover: shadow-md  shadow-pink-300 transition relative">
+
+
+
+                <img src="./Assets/Images/three.png" class="mx-auto h-32 sm:h-36 lg:h-40 object-contain mb-3 sm:mb-4">
+
+                <h3 class="font-semibold text-sm sm:text-base lg:text-lg">
+                    Velvet Touch Foundation
+                </h3>
+
+                <p class="text-gray-500 text-xs sm:text-sm mt-1">
+                    Lightweight flawless coverage.
+                </p>
+
+                <p class="text-xs sm:text-sm mt-2">⭐ 4.6 (214)</p>
+                <p class="mt-1 text-sm sm:text-base font-medium">₹1,099</p>
+
+                <div class="flex items-center justify-between mt-3 sm:mt-4">
+                    <button class="btn bg-rose-500 text-white 
+                        px-4 sm:px-5 lg:px-10 py-1.5 sm:py-2 text-xs sm:text-sm md:text-md lg:text-lg
+                        rounded-xl shadow hover:bg-rose-600 transition">
+                        Add to cart
+                    </button>
+
+                    <button onclick="toggleHeart(this)" class="heart-btn w-10 h-10 flex items-center justify-center 
+         rounded-full border border-black 
+         text-pink-500 text-lg 
+         transition duration-300">
+                        ❤️
+                    </button>
+                </div>
+            </div>
+            <!-- Card 4 -->
+            <div class="card bg-white rounded-2xl p-4 sm:p-5 lg:p-6 shadow-lg  shadow-pink-500/30  
+                         hover: shadow-md  shadow-pink-300 transition relative">
+
+
+
+                <img src="./Assets/Images/four.png" class="mx-auto h-32 sm:h-36 lg:h-40 object-contain mb-3 sm:mb-4">
+
+                <h3 class="font-semibold text-sm sm:text-base lg:text-lg">
+                    Velvet Touch Foundation
+                </h3>
+
+                <p class="text-gray-500 text-xs sm:text-sm mt-1">
+                    Lightweight flawless coverage.
+                </p>
+
+                <p class="text-xs sm:text-sm mt-2">⭐ 4.6 (214)</p>
+                <p class="mt-1 text-sm sm:text-base font-medium">₹1,099</p>
+
+                <div class="flex items-center justify-between mt-3 sm:mt-4">
+                    <button class="btn bg-rose-500 text-white px-4 sm:px-5 lg:px-10 py-1.5 sm:py-2 text-xs sm:text-sm md:text-md lg:text-lg 
+                        rounded-xl shadow hover:bg-rose-600 transition">
+                        Add to cart
+                    </button>
+
+                    <button onclick="toggleHeart(this)" class="heart-btn w-10 h-10 flex items-center justify-center 
+         rounded-full border border-black 
+         text-pink-500 text-lg 
+         transition duration-300">
+                        ❤️
+                    </button>
+                </div>
+            </div>
+            <!-- Card 5 -->
+            <div class="card bg-white rounded-2xl p-4 sm:p-5 lg:p-6 shadow-lg  shadow-pink-500/30  
+                         hover: shadow-md  shadow-pink-300 transition relative">
+
+
+                <img src="./Assets/Images/five.png" class="mx-auto h-32 sm:h-36 lg:h-40 object-contain mb-3 sm:mb-4">
+
+                <h3 class="font-semibold text-sm sm:text-base lg:text-lg">
+                    Velvet Touch Foundation
+                </h3>
+
+                <p class="text-gray-500 text-xs sm:text-sm mt-1">
+                    Lightweight flawless coverage.
+                </p>
+
+                <p class="text-xs sm:text-sm mt-2">⭐ 4.6 (214)</p>
+                <p class="mt-1 text-sm sm:text-base font-medium">₹1,099</p>
+
+                <div class="flex items-center justify-between mt-3 sm:mt-4">
+                    <button class="btn bg-rose-500 text-white px-4 sm:px-5 lg:px-10 py-1.5 sm:py-2 text-xs sm:text-sm md:text-md lg:text-lg
+                        rounded-xl shadow hover:bg-rose-600 transition">
+                        Add to cart
+                    </button>
+
+                    <button onclick="toggleHeart(this)" class="heart-btn w-10 h-10 flex items-center justify-center 
+         rounded-full border border-black 
+         text-pink-500 text-lg 
+         transition duration-300">
+                        ❤️
+                    </button>
+                </div>
+            </div>
+            <!-- Card 6 -->
+            <div class="card bg-white rounded-2xl p-4 sm:p-5 lg:p-6 shadow-lg  shadow-pink-500/30  
+                         hover: shadow-md  shadow-pink-300 transition relative">
+
+
+
+                <img src="./Assets/Images/six.png" class="mx-auto h-32 sm:h-36 lg:h-40 object-contain mb-3 sm:mb-4">
+
+                <h3 class="font-semibold text-sm sm:text-base lg:text-lg">
+                    Velvet Touch Foundation
+                </h3>
+
+                <p class="text-gray-500 text-xs sm:text-sm mt-1">
+                    Lightweight flawless coverage.
+                </p>
+
+                <p class="text-xs sm:text-sm mt-2">⭐ 4.6 (214)</p>
+                <p class="mt-1 text-sm sm:text-base font-medium">₹1,099</p>
+
+                <div class="flex items-center justify-between mt-3 sm:mt-4">
+                    <button
+                        class="btn bg-rose-500 text-white px-4 sm:px-5 lg:px-10 py-1.5 
+                        sm:py-2 text-xs sm:text-sm md:text-md lg:text-lg rounded-xl shadow hover:bg-rose-600 transition">
+                        Add to cart
+                    </button>
+
+                    <button onclick="toggleHeart(this)" class="heart-btn w-10 h-10 flex items-center justify-center 
+         rounded-full border border-black 
+         text-pink-500 text-lg 
+         transition duration-300">
+                        ❤️
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!--top categories 4 image section-->
+
+    <section class=" py-16 mt-2">
+
+        <h2 class="text-center text-2xl font-semibold mb-4">
+            Top Categories
+        </h2>
+
+        <div class="relative max-w-[1400px] mx-auto px-4">
+
+            <!-- WRAPPER -->
+            <div class="overflow-hidden">
+
+                <!-- TRACK -->
+                <div id="track" class="flex transition-transform duration-500 ease-in-out">
+
+                    <!-- SLIDE 1 -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 min-w-full mt-6">
+
+                        <!-- Card 1 -->
+
+                        <div class="card bg-white rounded-2xl p-6 text-center shadow-md">
+                            <div class="group mx-auto  w-full flex justify-center">
+                                <img src="./Assets/Images/c1.png" class="w-36 h-36 sm:w-36 sm:h-36 md:w-48 md:h-48 lg:w-64 lg:h-64
+                                      object-contain transform transition-transform duration-500 ease-out
+                                    group-hover:rotate-12 group-hover:-translate-y-2 group-hover:scale-110" />
+                            </div>
+                            <h3 class="text-sm sm:text-sm md:text-md lg:text-xl  font-semibold">Lipsticks</h3>
+                            <p class="text-black text-sm sm:text-sm md:text-md lg:text-lg font-medium">Vibrant & Bold
+                                Color
+                            </p>
+                            <button class="mt-4 bg-rose-500 text-white px-6 py-2 rounded-full">Shop Now</button>
+                        </div>
+                        <!-- Card 2 -->
+                        <div class="card bg-white rounded-2xl p-6 text-center shadow-md">
+                            <div class="group mx-auto  w-full flex justify-center">
+                                <img src="./Assets/Images/c2.png" class="w-36 h-36 sm:w-36 sm:h-36 md:w-48 md:h-48 lg:w-64 lg:h-64
+                                      object-contain transform transition-transform duration-500 ease-out
+                                    group-hover:rotate-12 group-hover:-translate-y-2 group-hover:scale-110" />
+                            </div>
+                            <h3 class="text-sm sm:text-sm md:text-md lg:text-xl  font-semibold">Skincare</h3>
+                            <p class="text-black text-sm sm:text-sm md:text-md lg:text-lg font-medium">Hydrating
+                                Essentials
+                            </p>
+                            <button class="mt-4 bg-rose-500 text-white px-6 py-2 rounded-full">Shop Now</button>
+                        </div>
+                        <!-- Card 3 -->
+                        <div class="card bg-white rounded-2xl p-6 text-center shadow-md">
+                            <div class="group mx-auto  w-full flex justify-center">
+                                <img src="./Assets/Images/c3.png" class="w-36 h-36 sm:w-36 sm:h-36 md:w-48 md:h-48 lg:w-64 lg:h-64
+                                      object-contain transform transition-transform duration-500 ease-out
+                                    group-hover:rotate-12 group-hover:-translate-y-2 group-hover:scale-110" />
+                            </div>
+                            <h3 class="text-sm sm:text-sm md:text-md lg:text-xl  font-semibold">Eye Makeup</h3>
+                            <p class="text-black text-sm sm:text-sm md:text-md lg:text-lg font-medium">Shadows & Liners
+                            </p>
+                            <button class="mt-4 bg-rose-500 text-white px-6 py-2 rounded-full">Shop Now</button>
+                        </div>
+                        <!-- Card 4 -->
+                        <div class="card bg-white rounded-2xl p-6 text-center shadow-md">
+                            <div class="group mx-auto  w-full flex justify-center">
+                                <img src="./Assets/Images/c4.png" class="w-36 h-36 sm:w-36 sm:h-36 md:w-48 md:h-48 lg:w-64 lg:h-64
+                                      object-contain transform transition-transform duration-500 ease-out
+                                    group-hover:rotate-12 group-hover:-translate-y-2 group-hover:scale-110" />
+                            </div>
+                            <h3 class="text-sm sm:text-sm md:text-md lg:text-xl  font-semibold">Hair Care</h3>
+                            <p class="text-black text-sm sm:text-sm md:text-md lg:text-lg font-medium">Shampoos & Oils
+                            </p>
+                            <button class="mt-4 bg-rose-500 text-white px-6 py-2 rounded-full">Shop Now</button>
+                        </div>
+
+                    </div>
+
+                    <!-- SLIDE 2 -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 min-w-full">
+                        <!-- Card 1 -->
+                        <div class="card bg-white rounded-2xl p-6 text-center shadow-md">
+                            <div class="group mx-auto  w-full flex justify-center">
+                                <img src="./Assets/Images/c3.png" class="w-36 h-36 sm:w-36 sm:h-36 md:w-48 md:h-48 lg:w-64 lg:h-64
+                                      object-contain transform transition-transform duration-500 ease-out
+                                    group-hover:rotate-12 group-hover:-translate-y-2 group-hover:scale-110" />
+                            </div>
+                            <h3 class="text-sm sm:text-sm md:text-md lg:text-xl  font-semibold">Eye Makeup</h3>
+                            <p class="text-black text-sm sm:text-sm md:text-md lg:text-lg font-medium">Shadows & Liners
+                            </p>
+                            <button class="mt-4 bg-rose-500 text-white px-6 py-2 rounded-full">Shop Now</button>
+                        </div>
+                        <!-- Card 2 -->
+                        <div class="card bg-white rounded-2xl p-6 text-center shadow-md">
+                            <div class="group mx-auto  w-full flex justify-center">
+                                <img src="./Assets/Images/c4.png" class="w-36 h-36 sm:w-36 sm:h-36 md:w-48 md:h-48 lg:w-64 lg:h-64
+                                      object-contain transform transition-transform duration-500 ease-out
+                                    group-hover:rotate-12 group-hover:-translate-y-2 group-hover:scale-110" />
+                            </div>
+                            <h3 class="text-sm sm:text-sm md:text-md lg:text-xl  font-semibold">Hair Care</h3>
+                            <p class="text-black text-sm sm:text-sm md:text-md lg:text-lg font-medium">Shampoos & Oils
+                            </p>
+                            <button class="mt-4 bg-rose-500 text-white px-6 py-2 rounded-full">Shop Now</button>
+                        </div>
+                        <!-- Card 3 -->
+                        <div class="card bg-white rounded-2xl p-6 text-center shadow-md">
+                            <div class="group mx-auto  w-full flex justify-center">
+                                <img src="./Assets/Images/c5.png" class="w-36 h-36 sm:w-36 sm:h-36 md:w-48 md:h-48 lg:w-64 lg:h-64
+                                      object-contain transform transition-transform duration-500 ease-out
+                                    group-hover:rotate-12 group-hover:-translate-y-2 group-hover:scale-110" />
+                            </div>
+                            <h3 class="text-sm sm:text-sm md:text-md lg:text-xl  font-semibold">Fragrance</h3>
+                            <p class="text-black text-sm sm:text-sm md:text-md lg:text-lg font-medium">Luxorious Scents
+                            </p>
+                            <button class="mt-4 bg-rose-500 text-white px-6 py-2 rounded-full">Shop Now</button>
+                        </div>
+                        <!-- Card 4 -->
+                        <div class="card bg-white rounded-2xl p-6 text-center shadow-md">
+                            <div class="group mx-auto  w-full flex justify-center">
+                                <img src="./Assets/Images/c6.png" class="w-36 h-36 sm:w-36 sm:h-36 md:w-48 md:h-48 lg:w-64 lg:h-64
+                                      object-contain transform transition-transform duration-500 ease-out
+                                    group-hover:rotate-12 group-hover:-translate-y-2 group-hover:scale-110" />
+                            </div>
+                            <h3 class="text-sm sm:text-sm md:text-md lg:text-xl  font-semibold">Nails</h3>
+                            <p class="text-black text-sm sm:text-sm md:text-md lg:text-lg font-medium">Polish & Manicure
+                            </p>
+                            <button class="mt-4 bg-rose-500 text-white px-6 py-2 rounded-full">Shop Now</button>
+                        </div>
+
+
+
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- prev button -->
+            <button onclick="prevSlide()" class="absolute left-4 top-1/2 -translate-y-1/2 
+         w-12 h-12 flex items-center justify-center 
+         rounded-full 
+         bg-rose-300 
+         shadow-[0_8px_20px_rgba(236,72,153,0.3)]
+         hover:bg-rose-300 
+         transition duration-300
+         z-20">
+
+                <!-- left side arrow -->
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-black" fill="none" viewBox="0 0 24 24"
+                    stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+                </svg>
+
+            </button>
+            <!-- next button -->
+            <button onclick="nextSlide()" class="absolute right-4 top-1/2 -translate-y-1/2 
+         w-12 h-12 flex items-center justify-center
+         rounded-full
+         bg-rose-300
+         shadow-[0_8px_20px_rgba(236,72,153,0.3)]
+         hover:bg-rose-300
+         transition duration-300
+         z-50">
+
+                <!-- right side arrow-->
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-black" fill="none" viewBox="0 0 24 24"
+                    stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+
+            </button>
+
+        </div>
+    </section>
+
+
+    <!--spin rotation section-->
+    <section class=" py-16 px-4">
+        <h2 class="text-center 
+           text-xl sm:text-2xl md:text-3xl lg:text-4xl 
+           font-semibold 
+           mb-8 sm:mb-10 md:mb-12">
+            Why Glowify
+        </h2>
+
+        <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-10 items-center mt-6">
+
+            <!-- LEFT IMAGE -->
+            <div class="flex justify-center">
+                <div class="relative flex justify-center items-center">
+                    <div class="absolute
+            w-[70vw] max-w-[260px]
+            sm:w-[60vw] sm:max-w-[320px]
+            md:w-[50vw] md:max-w-[380px]
+            lg:w-[420px]
+            aspect-square
+            bg-pink-500
+            rounded-full
+            blur-[2px]
+            animate-spin-slow
+            z-0">
+                    </div>
+
+                    <!--  Foreground Image -->
+                    <img src="./Assets/Images/ChatGPT Image Feb 23, 2026, 11_02_27 AM.png" class="relative z-10 
+           w-[50vw] sm:w-[50vw] md:w-[40vw] lg:w-[360px] max-w-[360px]
+           object-contain
+           animate-float" />
+
+                </div>
+            </div>
+
+            <!-- RIGHT CONTENT -->
+            <div class="space-y-6">
+
+                <!-- ITEM -->
+                <div class="group relative flex items-center justify-center">
+                    <span class="absolute left-0 -top-4 text-pink-500 text-3xl font-bold">01</span>
+
+                    <div class="w-full sm:w-[85%] md:w-[80%]
+                    bg-pink-100 border-2 border-pink-500
+                    rounded-full py-4 text-center
+                    shadow-md
+                    transition duration-300
+                    group-hover:scale-105 group-hover:shadow-lg">
+                        Clean Beauty Promise
+                    </div>
+                </div>
+
+                <!-- ITEM -->
+                <div class="group relative flex items-center justify-center">
+                    <span class="absolute right-0 -top-4 text-pink-500 text-3xl font-bold">02</span>
+
+                    <div class="w-full sm:w-[85%] md:w-[80%]
+                    bg-pink-100 border-2 border-pink-500
+                    rounded-full py-4 text-center
+                    shadow-md
+                    transition duration-300
+                    group-hover:scale-105 group-hover:shadow-lg">
+                        Proven Results
+                    </div>
+                </div>
+
+                <!-- ITEM -->
+                <div class="group relative flex items-center justify-center">
+                    <span class="absolute right-0 -top-4 text-pink-500 text-3xl font-bold">03</span>
+
+                    <div class="w-full sm:w-[85%] md:w-[80%]
+                    bg-pink-100 border-2 border-pink-500
+                    rounded-full py-4 text-center
+                    shadow-md
+                    transition duration-300
+                    group-hover:scale-105 group-hover:shadow-lg">
+                        Expert Formulated
+                    </div>
+                </div>
+
+                <!-- ITEM -->
+                <div class="group relative flex items-center justify-center">
+                    <span class="absolute left-0 -top-4 text-pink-500 text-3xl font-bold">04</span>
+
+                    <div class="w-full sm:w-[85%] md:w-[80%]
+                    bg-pink-100 border-2 border-pink-500
+                    rounded-full py-4 text-center
+                    shadow-md
+                    transition duration-300
+                    group-hover:scale-105 group-hover:shadow-lg">
+                        Sustainable Beauty
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+    <!--happy customer section-->
+    <section class="px-4">
+        <h2 class="text-center text-xl sm:text-2xl md:text-3xl font-semibold mb-10">
+            Happy Customers
+        </h2>
+
+        <div class="relative max-w-4xl mx-auto">
+
+            <!-- LEFT BUTTON -->
+            <button id="prevBtn" class="absolute left-0 sm:-left-10 top-1/2 -translate-y-1/2 z-10
+             w-10 h-10 flex items-center justify-center
+             rounded-full bg-white shadow hover:bg-pink-100 transition">
+                ❮
+            </button>
+
+            <!-- CARD -->
+            <div class="overflow-hidden rounded-2xl border border-pink-300 bg-white
+            shadow-lg shadow-gray-400
+            transition duration-300
+            hover:shadow-[0_15px_35px_rgba(236,72,153,0.4)]">
+
+                <div id="slider" class="flex transition-transform duration-700 ease-in-out">
+
+                    <!-- SLIDE 1 -->
+                    <div class="min-w-full p-6 sm:p-10 text-center">
+                        <img src="./Assets/Images/cute-profile-pic-for-girls-hd.webp"
+                            class="w-20 h-20 mx-auto rounded-full border-4 border-pink-500 mb-4 object-cover">
+
+                        <div class="text-yellow-400 text-xl mb-3">★★★★★</div>
+
+                        <p class="text-black text-sm sm:text-base max-w-xl mx-auto">
+                            “Finally, a premium cream that actually controls my oil without making my skin dry.
+                            My face stays matte even in humid weather!”
+                        </p>
+
+                        <h4 class="mt-4 font-medium text-gray-800">
+                            - Priya S., Chennai
+                        </h4>
+                    </div>
+
+                    <!-- SLIDE 2 -->
+                    <div class="min-w-full p-6 sm:p-10 text-center">
+                        <img src="./Assets/Images/desktop-wallpaper-beautiful-stylish-girl-for-profile-girl-profile.jpg"
+                            class="w-20 h-20 mx-auto rounded-full border-4 border-pink-500 mb-4 object-cover">
+
+                        <div class="text-yellow-400 text-xl mb-3">★★★★★</div>
+
+                        <p class="text-black text-sm sm:text-base max-w-xl mx-auto">
+                            “My skin feels so fresh and glowing. I can see visible results within days!”
+                        </p>
+
+                        <h4 class="mt-4 font-medium text-gray-800">
+                            - Ananya R., Bangalore
+                        </h4>
+                    </div>
+
+
+                </div>
+            </div>
+
+            <!-- RIGHT BUTTON -->
+            <button id="nextBtn" class="absolute right-0 sm:-right-10 top-1/2 -translate-y-1/2 z-10
+             w-10 h-10 flex items-center justify-center
+             rounded-full bg-white shadow hover:bg-pink-100 transition">
+                ❯
+            </button>
+
+        </div>
+    </section>
+    <!--inner circle -->
+    <section class="px-4 py-10 sm:py-12 md:py-16">
+        <div class="max-w-md sm:max-w-2xl md:max-w-4xl lg:max-w-6xl mx-auto">
+
+            <div class="relative rounded-3xl overflow-hidden 
+                p-6 sm:p-8 md:p-10 lg:p-12 
+                text-center shadow-xl">
+
+                <!--  Gradient -->
+                <div class="absolute inset-0 bg-gradient-to-r 
+                  from-pink-400 via-pink-500 to-pink-600
+                  animate-gradient"></div>
+
+                <!--  Glow -->
+                <div class="absolute inset-0 
+                  bg-[radial-gradient(circle_at_30%_30%,rgba(255,255,255,0.25),transparent_60%)]
+                  animate-pulse-slow"></div>
+
+                <!--  Noise -->
+                <div class="absolute inset-0 opacity-20 mix-blend-overlay noise"></div>
+
+                <!--  Content -->
+                <div class="relative z-10 text-white">
+
+                    <!-- Heading -->
+                    <h2 class="text-lg sm:text-xl md:text-2xl lg:text-3xl font-semibold mb-3">
+                        Join The Inner Circle
+                    </h2>
+
+                    <!-- Text -->
+                    <p class="text-xs sm:text-sm md:text-base text-white/90 mb-5 sm:mb-6 max-w-xl mx-auto">
+                        Sign up to receive early access to new launches, exclusive offers and skincare tips.
+                    </p>
+
+                    <!-- Form -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center 
+                    gap-3 sm:gap-4">
+
+                        <!-- Input -->
+                        <input type="email" placeholder="Enter Your Email" class="w-full 
+                   sm:w-[65%] md:w-[55%] lg:w-[45%]
+                   px-4 sm:px-5 py-2.5 sm:py-3
+                   rounded-xl
+                   bg-white/90 text-gray-700
+                   text-sm sm:text-base
+                   outline-none
+                   focus:ring-2 focus:ring-white/60
+                   transition" />
+
+                        <!-- Button -->
+                        <button class="w-full sm:w-auto
+                   px-5 sm:px-6 py-2.5 sm:py-3
+                   rounded-xl bg-white text-black font-medium
+                   text-sm sm:text-base
+                   shadow-md
+                   transition duration-300
+                   hover:scale-105 hover:bg-pink-100">
+                            Register
+                        </button>
+
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </section>
+    <!--curve section-->
+    <section class="relative overflow-hidden ">
+
+        <!-- Pink Arc Background -->
+        <div class="absolute inset-0 flex justify-center pointer-events-none">
+            <div class="w-[700px] sm:w-[900px] md:w-[1100px] lg:w-[1400px]
+             h-[300px] sm:h-[400px] md:h-[500px]
+             bg-gradient-to-r from-pink-300 via-pink-400 to-pink-500
+             rounded-[50%] translate-y-24 sm:translate-y-28 md:translate-y-32">
+            </div>
+        </div>
+        <div id="sparkleContainer" class="absolute inset-0 pointer-events-none overflow-hidden"></div>
+
+        <!-- CONTENT -->
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 py-10 md:py-16">
+
+            <div class="flex flex-col md:flex-row items-center justify-between gap-10">
+
+                <!-- LEFT IMAGE -->
+                <div class="w-full md:w-1/2 flex justify-center md:justify-start">
+                    <img src="./Assets/Images/ChatGPT Image Feb 23, 2026, 10_39_30 AM.png" class="w-[220px] sm:w-[260px] md:w-[320px] lg:w-[380px]
+                 animate-float drop-shadow-xl" />
+                </div>
+
+                <!-- CENTER CONTENT -->
+                <div class="w-full md:w-1/3 text-center md:text-left space-y-5">
+
+                    <!-- Tag -->
+                    <div class="inline-block bg-pink-600 text-white px-5 py-3 sm:px-6 sm:py-4
+                 rounded-xl shadow-lg animate-bounceSlow">
+                        <p class="text-xs sm:text-sm">Flash Sale</p>
+                        <p class="text-xl sm:text-2xl font-bold">50% Off</p>
+                    </div>
+
+                    <!-- Heading -->
+                    <h2 class="text-lg sm:text-xl md:text-2xl lg:text-3xl
+                   font-semibold text-gray-800 leading-snug">
+                        “Glow Confidently every Day”
+                    </h2>
+
+                    <!-- Button -->
+                    <button class="bg-pink-600 text-white px-6 py-2.5 sm:px-8 sm:py-3
+                 rounded-xl shadow-lg
+                 hover:bg-pink-700 hover:scale-105
+                 transition-all duration-300">
+                        Shop Now
+                    </button>
+                </div>
+                <!-- Sparkles -->
+                <div class="absolute inset-0 pointer-events-none">
+
+                    <!-- Star 1 -->
+                    <span class="sparkle left-[20%] top-[30%]"></span>
+
+                    <!-- Star 2 -->
+                    <span class="sparkle left-[35%] top-[20%] delay-200"></span>
+
+                    <!-- Star 3 -->
+                    <span class="sparkle left-[60%] top-[35%] delay-500"></span>
+
+                    <!-- Star 4 -->
+                    <span class="sparkle left-[75%] top-[25%] delay-700"></span>
+
+                    <!-- Star 5 -->
+                    <span class="sparkle left-[50%] top-[15%] delay-1000"></span>
+
+                </div>
+
+                <!-- RIGHT PRODUCTS -->
+                <div class="w-full md:w-1/2 flex justify-center md:justify-end relative">
+
+                    <img src="./Assets/Images/ChatGPT_Image_Feb_19__2026__12_29_17_PM-removebg-preview.png" class="hidden sm:block
+         w-[180px] sm:w-[220px] md:w-[260px] lg:w-[300px]
+         animate-float delay-200 drop-shadow-xl" />
+                    <!-- Floating bubbles -->
+                    <span class="absolute w-2 h-2 sm:w-3 sm:h-3 bg-white rounded-full
+                     top-6 left-6 animate-bubble"></span>
+
+                    <span class="absolute w-2 h-2 bg-white rounded-full
+                     top-14 right-4 animate-bubble delay-200"></span>
+
+                    <span class="absolute w-3 h-3 sm:w-4 sm:h-4 bg-white rounded-full
+                     bottom-6 left-16 animate-bubble delay-300"></span>
+
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+
+    <!--footer section-->
+    <footer class="relative font-[Poppins] text-white overflow-hidden">
+
+        <!--  Exact Smooth Wave -->
+        <div class="absolute top-0 left-0 w-full overflow-hidden leading-[0]">
+            <svg class="relative block w-full h-[100px]" xmlns="http://w3.org" viewBox="0 0 1200 120"
+                preserveAspectRatio="none">
+                <path
+                    d="M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5,73.84-4.36,147.54,16.88,218.2,35.26,69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113-14.29,1200,52.47V0Z"
+                    class="fill-white"></path>
+            </svg>
+        </div>
+        <!-- Footer Content -->
+        <div class="bg-gradient-to-r from-[#f06292] via-[#ec407a] to-[#e91e63] pt-24 pb-14 px-6 md:px-12">
+
+
+            <div class="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-12 items-start">
+
+                <!-- Logo Section -->
+                <div>
+                    <div class="bg-white rounded-full 
+            w-24 h-24 
+            sm:w-28 sm:h-28 
+            md:w-32 md:h-32 
+            lg:w-36 lg:h-36
+            flex items-center justify-center 
+            mb-5 md:mb-6 
+            shadow-md overflow-hidden
+            transition-transform duration-300 hover:scale-105">
+
+                        <a href="./index.html"><img
+                                src="./Assets/Images/ChatGPT_Image_Feb_19__2026__01_33_43_PM-removebg-preview.png"
+                                alt="Glowify Logo" class="w-44 h-44 sm:w-24 sm:h-24 md:w-36 md:h-36 lg:w-44 lg:h-44
+           object-contain" /></a>
+
+                    </div>
+
+                    <p class="text-md sm:text-md md:text-lg lg:text-xl leading-6 opacity-90">
+                        3rd Floor, Valasaravakam,<br />
+                        Chennai – 600800
+                    </p>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h3 class="font-semibold text-md sm:text-md md:text-lg lg:text-xl mb-5">Quick Links</h3>
+                    <ul class="space-y-3 text-md sm:text-md md:text-lg lg:text-xl">
+                        <li class="hover:opacity-80 transition cursor-pointer">Shop</li>
+                        <li class="hover:opacity-80 transition cursor-pointer">New Arrivals</li>
+                        <li class="hover:opacity-80 transition cursor-pointer">Offers</li>
+                    </ul>
+                </div>
+
+                <!-- Support -->
+                <div>
+                    <h3 class="font-semibold text-md sm:text-md md:text-lg lg:text-xl mb-5">Support</h3>
+                    <ul class="space-y-3 text-md sm:text-md md:text-lg lg:text-xl">
+                        <li class="hover:opacity-80 transition cursor-pointer">About</li>
+                        <li class="hover:opacity-80 transition cursor-pointer">Contact</li>
+                        <li class="hover:opacity-80 transition cursor-pointer">Terms & Conditions</li>
+                        <li class="hover:opacity-80 transition cursor-pointer">Privacy Policy</li>
+                    </ul>
+                </div>
+
+                <!-- Social Media -->
+                <div>
+                    <h3 class="font-semibold text-md sm:text-md md:text-lg lg:text-xl mb-5">Social Media</h3>
+                    <div class="flex items-center gap-5 mt-2">
+
+                        <!-- Facebook -->
+                        <a href="#" class="text-white/90 hover:text-white transition">
+                            <i class="bi bi-facebook text-lg md:text-xl lg:text-2xl"></i>
+                        </a>
+
+                        <!-- Instagram -->
+                        <a href="#" class="text-white/90 hover:text-white transition">
+                            <i class="bi bi-instagram text-lg md:text-xl lg:text-2xl"></i>
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+
+    </footer>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <script>
+const img1 = document.getElementById("img1");
+const img2 = document.getElementById("img2");
+
+let swapped = false;
+
+function swapImages() {
+
+  const rect1 = img1.getBoundingClientRect();
+  const rect2 = img2.getBoundingClientRect();
+
+  const dx = rect2.left - rect1.left;
+  const dy = rect2.top - rect1.top;
+
+  if (!swapped) {
+    // move both images
+    img1.style.transform = `translate(${dx}px, ${dy}px)`;
+    img2.style.transform = `translate(${-dx}px, ${-dy}px)`;
+
+    // swap layer during animation
+    setTimeout(() => {
+      img1.classList.replace("z-20", "z-10");
+      img2.classList.replace("z-10", "z-20");
+    }, 350);
+
+  } else {
+    // reset position
+    img1.style.transform = `translate(0,0)`;
+    img2.style.transform = `translate(0,0)`;
+
+    setTimeout(() => {
+      img1.classList.replace("z-10", "z-20");
+      img2.classList.replace("z-20", "z-10");
+    }, 350);
+  }
+
+  swapped = !swapped;
+}
+
+// auto swap every 2 sec
+setInterval(swapImages, 2000);
+</script>
+
+
+
+    <script src="./Assets/js/script.js"></script>
+</body>
+
+</html>
